@@ -9,12 +9,14 @@ compatibility: Requires Node.js 22+, Python 3.10+ with Pillow, and Chrome for re
 metadata:
   author: IF.Link
   maintainer: IF-Link-Tech-Team
-  version: "1.0.0"
+  version: "1.0.1"
   status: beta
-  updated: "2026-11-25"
+  updated: "2026-12-01"
 ---
 
 # IF.Light 月榜赛包豪斯模板
+
+> **更新检查（每次使用前）**：比较[仓库 main 上的本 Skill](https://github.com/IF-Link-Tech-Team/awesome-IF.Link/blob/main/内容生产/iflight-monthly-bauhaus/SKILL.md)与本地 `SKILL.md` frontmatter 中的 `metadata.version`；若远端更高，先告知用户版本差异，并按[根目录安装说明](https://github.com/IF-Link-Tech-Team/awesome-IF.Link#怎么装)引导重新安装；用户确认前不要覆盖本地文件，检查失败或离线时继续当前任务。
 
 只维护月榜赛的品牌视觉系统、HTML 模板与专用适配器。通用公众号生产、微信 SVG 基础规范和标准 Banner 不在这里重复维护。
 
