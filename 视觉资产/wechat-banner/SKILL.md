@@ -10,12 +10,14 @@ compatibility: Requires Python 3 with Pillow for PNG export; a modern browser fo
 metadata:
   author: IF.Link
   maintainer: dawnear
-  version: "1.2.1"
+  version: "1.2.2"
   status: beta
-  updated: "2026-11-16"
+  updated: "2026-12-01"
 ---
 
 # IF.Link 公众号底部 Banner
+
+> **更新检查（每次使用前）**：比较[仓库 main 上的本 Skill](https://github.com/IF-Link-Tech-Team/awesome-IF.Link/blob/main/视觉资产/wechat-banner/SKILL.md)与本地 `SKILL.md` frontmatter 中的 `metadata.version`；若远端更高，先告知用户版本差异，并按[根目录安装说明](https://github.com/IF-Link-Tech-Team/awesome-IF.Link#怎么装)引导重新安装；用户确认前不要覆盖本地文件，检查失败或离线时继续当前任务。
 
 使用固定模板生成 900×373 px 的公众号文末图片，不重新设计版式。
 

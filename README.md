@@ -46,6 +46,12 @@ Claude Code 读用户级 `~/.claude/skills/` 或项目级 `.claude/skills/`，�
 
 不想装也可以：让 agent 直接读 `SKILL.md` 和它引用的 `references/`。
 
+## 更新
+
+每个 Skill 的 `SKILL.md` 开头都包含更新检查：使用前比较仓库 `main` 与本地 `SKILL.md` 的 `metadata.version`，发现远端更高时先提醒用户，再按上面的安装方式重新复制该 Skill。用户确认前不要覆盖本地文件；检查失败或离线时继续当前任务。
+
+维护者修改任何 Skill 时必须递增 `metadata.version` 并更新 `metadata.updated`，否则其他人的更新检查不会发现变化。
+
 ## 配套资料与仓库归并
 
 - [资料目录](资料/README.md)：包含 SEU 生存指南等独立授权资料，以及 IF.Light 的归档来源索引；不作为 Skill 加载，不适用根目录 MIT。

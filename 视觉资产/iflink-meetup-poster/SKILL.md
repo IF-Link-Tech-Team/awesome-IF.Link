@@ -16,15 +16,17 @@ metadata:
   author: Verayi2007
   maintainer: Verayi2007
   brand: IF.Link
-  version: "2.1.0"
+  version: "2.1.1"
   status: beta
-  updated: "2026-10-31"
+  updated: "2026-12-01"
   canvas: "1024x1536 (2:3)"
   palette: "#B1FA63 / #242021 / #F6F6F1"
   upstream: ChatGPT Image 2
 ---
 
 # IF.Link Meetup 系列活动海报生成 Skill
+
+> **更新检查（每次使用前）**：比较[仓库 main 上的本 Skill](https://github.com/IF-Link-Tech-Team/awesome-IF.Link/blob/main/视觉资产/iflink-meetup-poster/SKILL.md)与本地 `SKILL.md` frontmatter 中的 `metadata.version`；若远端更高，先告知用户版本差异，并按[根目录安装说明](https://github.com/IF-Link-Tech-Team/awesome-IF.Link#怎么装)引导重新安装；用户确认前不要覆盖本地文件，检查失败或离线时继续当前任务。
 
 > 本 Skill 是一次真实生产对话（11 轮交互、6 次整版重生成）的结晶。它把"靠感觉调"的过程固化为**可参数化、可校验、可批量**的四段式流水线：**规格落库 → 提示词装配 → 生成 → 六道闸门质检**。
 

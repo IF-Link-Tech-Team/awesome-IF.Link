@@ -54,12 +54,16 @@ metadata:                            # 可选，值必须是字符串
 **6. 新增技能必须同时更新根 `README.md` 索引表。**
 索引和目录不一致的 PR 不合并。现在技能少，人工维护成本接近零。
 
+**7. 每次修改 Skill 都必须递增 `metadata.version` 并更新 `metadata.updated`。**
+社区成员靠版本号判断本地副本是否需要更新；只改内容不升版本会让更新检查失效。补丁升 patch，新增能力或改变默认行为升 minor，破坏兼容升 major。不要删除 `SKILL.md` 开头的更新检查段。
+
 ## PR 自查清单
 
 - [ ] 目录名 = `name`，且符合 slug 规则
 - [ ] frontmatter 只有规范字段，自定义项在 `metadata` 里
 - [ ] `description` 含真实触发词，50–1024 字符
 - [ ] `metadata.maintainer` 已填 GitHub 账号，与根 README 的维护人一致
+- [ ] 修改过的 Skill 已递增 `metadata.version`、更新 `metadata.updated`，并保留开头的更新检查段
 - [ ] `SKILL.md` ≤ 500 行，细节已挪进 `references/`
 - [ ] 文中相对链接都能打开（中文路径记得 URL 编码）
 - [ ] 脚本能跑：`python -m py_compile` / `node --check`，`doctor.py` 全绿
