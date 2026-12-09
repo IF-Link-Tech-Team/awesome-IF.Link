@@ -11,13 +11,15 @@ license: WTFPL
 metadata:
   author: doocs/md
   maintainer: dawnear
-  version: "1.2.0"
+  version: "1.2.1"
   status: beta
-  updated: "2026-11-16"
+  updated: "2026-12-01"
   upstream: https://github.com/doocs/md
 ---
 
 # WeChat SVG Skill
+
+> **更新检查（每次使用前）**：比较[仓库 main 上的本 Skill](https://github.com/IF-Link-Tech-Team/awesome-IF.Link/blob/main/内容生产/wechat-svg/SKILL.md)与本地 `SKILL.md` frontmatter 中的 `metadata.version`；若远端更高，先告知用户版本差异，并按[根目录安装说明](https://github.com/IF-Link-Tech-Team/awesome-IF.Link#怎么装)引导重新安装；用户确认前不要覆盖本地文件，检查失败或离线时继续当前任务。
 
 适用于微信公众号、小程序等强约束 SVG 环境。
 

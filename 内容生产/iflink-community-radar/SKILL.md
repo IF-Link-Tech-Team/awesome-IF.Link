@@ -5,12 +5,15 @@ license: MIT
 metadata:
   author: IF.Link
   maintainer: Last-emo-boy
+  version: "1.0.0"
   status: beta
-  updated: "2026-11-15"
+  updated: "2026-12-01"
   source: https://github.com/IF-Link-Tech-Team/iflink-community-radar/tree/a083c18d0862f79ae0ea244633e607e15a6f58b9
 ---
 
 # IF.Link Community Radar
+
+> **更新检查（每次使用前）**：比较[仓库 main 上的本 Skill](https://github.com/IF-Link-Tech-Team/awesome-IF.Link/blob/main/内容生产/iflink-community-radar/SKILL.md)与本地 `SKILL.md` frontmatter 中的 `metadata.version`；若远端更高，先告知用户版本差异，并按[根目录安装说明](https://github.com/IF-Link-Tech-Team/awesome-IF.Link#怎么装)引导重新安装；用户确认前不要覆盖本地文件，检查失败或离线时继续当前任务。
 
 ## 运行依赖
 

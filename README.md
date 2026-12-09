@@ -17,6 +17,7 @@ IF.Link 社区自研、维护的可复用 Agent Skills 合集；个别第三方�
 | 技能 | 什么时候用 | 维护人 | 状态 |
 | --- | --- | --- | --- |
 | [iflink-wechat-content-production](内容生产/iflink-wechat-content-production/SKILL.md) | 将文稿和素材制作为可编辑公众号 HTML、分页图片和长图 | @Last-emo-boy | beta |
+| [iflight-monthly-bauhaus](内容生产/iflight-monthly-bauhaus/SKILL.md) | 复用月榜赛包豪斯模板，替换期次、赛程、奖项、项目与署名，导出 HTML、微信 SVG 和双长图 | @IF-Link-Tech-Team | beta |
 | [create-iflink-xhs](内容生产/create-iflink-xhs/SKILL.md) | 将教程和素材制作为小红书图文，保留真实配图与可复制步骤 | @Last-emo-boy | beta |
 | [iflink-community-radar](内容生产/iflink-community-radar/SKILL.md) | 将授权群聊整理为社区雷达、飞书文档、转发文案及新人归档 | @Last-emo-boy | beta |
 | [wechat-svg](内容生产/wechat-svg/SKILL.md) | 往公众号里贴 SVG、把 HTML/设计稿导入公众号、取图片固定链接，排查动效失效、掉字、箭头消失、尺寸异常 | @dawnear | beta |
@@ -44,6 +45,12 @@ cp -R "/tmp/awesome-iflink/视觉资产/iflink-meetup-poster" ~/.agents/skills/
 Claude Code 读用户级 `~/.claude/skills/` 或项目级 `.claude/skills/`，把上面的目标路径换掉即可。
 
 不想装也可以：让 agent 直接读 `SKILL.md` 和它引用的 `references/`。
+
+## 更新
+
+每个 Skill 的 `SKILL.md` 开头都包含更新检查：使用前比较仓库 `main` 与本地 `SKILL.md` 的 `metadata.version`，发现远端更高时先提醒用户，再按上面的安装方式重新复制该 Skill。用户确认前不要覆盖本地文件；检查失败或离线时继续当前任务。
+
+维护者修改任何 Skill 时必须递增 `metadata.version` 并更新 `metadata.updated`，否则其他人的更新检查不会发现变化。
 
 ## 配套资料与仓库归并
 
