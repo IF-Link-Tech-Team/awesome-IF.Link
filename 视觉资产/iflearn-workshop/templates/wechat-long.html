@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IF.Learn {{TITLE_ZH}}｜微信长图</title>
+  <style>
+    @font-face { font-family: "Inter Variable"; src: url("assets/fonts/InterVariable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+    @font-face { font-family: "Source Han Sans SC"; src: url("assets/fonts/SourceHanSansSC-Regular.otf") format("opentype"); font-weight: 400; font-display: block; }
+    @font-face { font-family: "Source Han Sans SC"; src: url("assets/fonts/SourceHanSansSC-Medium.otf") format("opentype"); font-weight: 500; font-display: block; }
+    @font-face { font-family: "Source Han Sans SC"; src: url("assets/fonts/SourceHanSansSC-Bold.otf") format("opentype"); font-weight: 700; font-display: block; }
+    @font-face { font-family: "Source Han Sans SC"; src: url("assets/fonts/SourceHanSansSC-Heavy.otf") format("opentype"); font-weight: 900; font-display: block; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; }
+    body { display: grid; place-items: center; overflow: hidden; background: #d9d9d6; font-family: "Inter Variable", "Source Han Sans SC", sans-serif; font-size-adjust: from-font; }
+    @supports not (font-size-adjust: from-font) { body { font-size-adjust: .727; } }
+    p, h1, h2, h3, figure { margin: 0; }
+    img, svg { display: block; }
+    .artboard { position: relative; flex: none; width: 1080px; height: {{WECHAT_HEIGHT}}px; overflow: hidden; display: flex; flex-direction: column; gap: 24px; padding: 44px 58px 42px; background: #eeeeec; color: #111110; }
+    .masthead { flex: none; height: 76px; position: relative; display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; }
+    .masthead::after { content: ""; position: absolute; left: 0; bottom: 0; width: 76px; height: 5px; background: #ff4f0b; }
+    .brands { display: flex; align-items: center; gap: 18px; min-width: 0; }
+    .organizer-logo { width: 68px; height: 62px; object-fit: contain; }
+    .partner-name { max-width: 240px; font-size: 20px; font-weight: 700; line-height: 1.35; }
+    .brand-divider { width: 1px; height: 36px; background: #c7c7c2; }
+    .iflink { width: 166px; height: auto; object-fit: contain; }
+    .header-note { padding: 6px 10px; background: #dfdfda; text-align: right; font-size: 16px; font-weight: 700; line-height: 1.45; letter-spacing: 1.5px; }
+    .hero { position: relative; flex: none; height: 360px; padding-top: 12px; }
+    .hero-kicker { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 700; letter-spacing: 2px; }
+    .hero-kicker img { width: 140px; height: 36px; object-fit: contain; }
+    .title-orange { position: relative; z-index: 2; display: block; width: max-content; max-width: 100%; margin-top: 14px; padding: 13px 25px 16px; background: #ff4f0b; font-size: {{WECHAT_TITLE_EN_SIZE}}px; line-height: 1; font-weight: 900; letter-spacing: -2px; white-space: nowrap; }
+    .title-black { position: relative; z-index: 2; display: block; width: max-content; max-width: calc(100% - 190px); padding: 15px 22px 18px; background: #111110; color: #fff; font-size: {{WECHAT_TITLE_ZH_SIZE}}px; line-height: 1; font-weight: 900; letter-spacing: -2px; white-space: nowrap; }
+    .tagline { position: relative; z-index: 2; margin-top: 16px; color: #555550; font-size: 28px; line-height: 1.4; font-weight: 500; }
+    .art { position: absolute; z-index: 1; top: 30px; right: 0; width: 204px; height: 253px; }
+    .art svg, .art img { width: 100%; height: 100%; object-fit: contain; }
+    .hero-path { position: absolute; top: 18px; right: 0; width: 268px; height: 290px; }
+    .hero-spark { position: absolute; z-index: 3; top: 34px; right: 208px; width: 42px; height: 42px; transform: rotate(12deg); }
+    .hero-dots { position: absolute; left: -30px; bottom: 10px; width: 58px; height: 34px; }
+    .event-strip { flex: none; min-height: 140px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; }
+    .event-cell { display: flex; flex-direction: column; justify-content: center; padding: 18px 26px; }
+    .event-cell.time { background: #ff4f0b; }
+    .event-cell.place { padding-left: 30px; background: #f8f8f5; border-top: 2px solid #ff4f0b; border-bottom: 2px solid #ff4f0b; }
+    .event-label { font-size: 20px; font-weight: 700; letter-spacing: 2px; opacity: .78; }
+    .place .event-label { color: #d74b18; opacity: 1; }
+    .event-value { margin-top: 8px; font-size: 44px; line-height: 1.1; font-weight: 900; white-space: nowrap; }
+    .event-value .date { font-size: 52px; }
+    .event-value .separator { margin: 0 12px; font-weight: 400; opacity: .55; }
+    .place .event-value { font-size: 36px; line-height: 1.25; white-space: normal; }
+    .organizations { flex: none; display: grid; gap: 12px; padding: 8px 0; }
+    .org-row { display: grid; grid-template-columns: 140px 1fr; align-items: start; font-size: 23px; line-height: 1.4; }
+    .org-label { display: flex; align-items: center; gap: 9px; color: #d74b18; font-weight: 700; letter-spacing: 1.5px; }
+    .org-label::before { content: ""; width: 7px; height: 7px; background: #ff4f0b; transform: rotate(45deg); }
+    .org-content { font-weight: 500; color: #555550; }
+    .core { position: relative; flex: none; min-height: 190px; display: grid; grid-template-columns: 140px 1fr; gap: 20px; align-items: center; padding: 10px 0 10px 18px; }
+    .core::before { content: ""; position: absolute; left: 0; top: 20px; bottom: 20px; width: 6px; background: #ff4f0b; }
+    .core::after { content: "“"; position: absolute; right: 4px; top: -24px; color: #ffc7ae; font-family: "Source Han Sans SC", sans-serif; font-size: 112px; line-height: 1; font-weight: 900; }
+    .core-title { position: relative; z-index: 1; font-size: 30px; line-height: 1.2; font-weight: 900; }
+    .core-title small { display: block; margin-bottom: 6px; color: #d74b18; font-size: 16px; letter-spacing: 2px; }
+    .core p { position: relative; z-index: 1; font-size: 27px; line-height: 1.45; }
+    .schedule { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .schedule-heading { flex: none; height: 60px; margin-bottom: 16px; display: flex; align-items: center; gap: 18px; }
+    .schedule-heading h2 { display: flex; align-items: center; gap: 12px; color: #d74b18; font-size: 40px; letter-spacing: 2px; font-weight: 900; }
+    .schedule-heading h2::before { content: ""; width: 15px; height: 15px; background: #ff4f0b; transform: rotate(12deg); }
+    .schedule-heading::after { content: ""; flex: 1; border-top: 2px dashed #c7c7c2; }
+    .schedule-note { order: 2; color: #777772; font-size: 15px; font-weight: 700; letter-spacing: 2px; white-space: nowrap; }
+    .steps { position: relative; flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); gap: 12px; }
+    .steps::before { content: ""; position: absolute; left: 34px; top: 48px; bottom: 48px; border-left: 3px dashed #ffad8c; }
+    .step { position: relative; display: grid; grid-template-columns: 68px 1fr; gap: 20px; align-items: center; padding: 8px 16px 8px 0; }
+    .step-number { position: relative; z-index: 1; justify-self: center; display: grid; place-items: center; width: 58px; height: 58px; border: 3px solid #ff4f0b; border-radius: 50%; background: #eeeeec; color: #d74b18; font-size: 28px; line-height: 1; font-weight: 900; }
+    .step:nth-child(odd) .step-number { background: #ff4f0b; color: #fff; }
+    .step h3 { font-size: 36px; line-height: 1.25; font-weight: 900; }
+    .step p { margin-top: 6px; color: #555550; font-size: 32px; line-height: 1.42; text-wrap: pretty; }
+    .signup { flex: none; height: 300px; display: grid; grid-template-columns: 1fr 184px 184px; gap: 28px; align-items: center; padding-top: 24px; position: relative; }
+    .signup::before { content: ""; position: absolute; left: 0; top: 0; width: 180px; border-top: 5px solid #ff4f0b; }
+    .signup-kicker { color: #d74b18; font-size: 18px; font-weight: 700; letter-spacing: 2px; }
+    .signup h2 { margin-top: 13px; font-size: 44px; line-height: 1.2; font-weight: 900; }
+    .signup-copy { margin-top: 12px; color: #555550; font-size: 22px; line-height: 1.55; }
+    .qr-card { text-align: center; }
+    .qr-card img, .qr-card .qr-placeholder { width: 184px; height: 184px; object-fit: contain; background: #fff; }
+    .qr-placeholder { display: grid; place-items: center; border: 2px dashed #aaa9a3; color: #777772; font-size: 18px; }
+    .qr-card figcaption { margin-top: 9px; font-size: 20px; line-height: 1.25; font-weight: 700; }
+    @page { size: 1080px {{WECHAT_HEIGHT}}px; margin: 0; }
+    @media print { body { display: block; background: none; } .artboard { transform: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="artboard" data-width="1080" data-height="{{WECHAT_HEIGHT}}">
+    <header class="masthead">
+      <div class="brands">
+        {{ORGANIZER_LOGO_HTML}}
+        <p class="partner-name">{{ORGANIZER}}</p>
+        <span class="brand-divider"></span>
+        <img class="iflink" src="assets/logos/iflink-light-trimmed.svg" alt="IF.Link">
+      </div>
+      <div class="header-note">{{HEADER_NOTE}}</div>
+    </header>
+
+    <section class="hero">
+      <svg class="hero-path" viewBox="0 0 268 290" aria-hidden="true">
+        <path d="M18 232 C45 70 176 270 246 48" fill="none" stroke="#ff4f0b" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 11"/>
+        <path d="M229 48 L247 46 L245 65" fill="none" stroke="#ff4f0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <svg class="hero-dots" viewBox="0 0 58 34" aria-hidden="true">
+        <g fill="#ff4f0b"><circle cx="4" cy="4" r="3"/><circle cx="20" cy="4" r="3"/><circle cx="36" cy="4" r="3"/><circle cx="52" cy="4" r="3"/><circle cx="4" cy="18" r="3"/><circle cx="20" cy="18" r="3"/><circle cx="36" cy="18" r="3"/><circle cx="52" cy="18" r="3"/><circle cx="4" cy="32" r="3"/><circle cx="20" cy="32" r="3"/><circle cx="36" cy="32" r="3"/><circle cx="52" cy="32" r="3"/></g>
+      </svg>
+      <svg class="hero-spark" viewBox="0 0 42 42" aria-hidden="true"><path d="M21 0 L25 16 L42 21 L25 25 L21 42 L17 25 L0 21 L17 16 Z" fill="#ff4f0b"/></svg>
+      <p class="hero-kicker"><img src="assets/logos/iflearn-light-trimmed.svg" alt="IF.Learn"><span>Workshop · {{EDITION}}</span></p>
+      <h1><span class="title-orange">{{TITLE_EN}}</span><span class="title-black">{{TITLE_ZH}}</span></h1>
+      <p class="tagline">{{INTRO}}</p>
+      <div class="art">{{ILLUSTRATION_HTML}}</div>
+    </section>
+
+    <section class="event-strip">
+      <div class="event-cell time">
+        <p class="event-label">活动时间 / DATE &amp; TIME</p>
+        <p class="event-value"><span class="date">{{DATE}}</span><span class="separator">/</span>{{TIME}}</p>
+      </div>
+      <div class="event-cell place">
+        <p class="event-label">活动地点 / VENUE</p>
+        <p class="event-value"><span class="date">{{LOCATION}}</span></p>
+      </div>
+    </section>
+
+    <section class="organizations">{{ORGANIZATIONS_HTML}}</section>
+
+    <section class="core">
+      <h2 class="core-title"><small>CORE</small>核心定位</h2>
+      <p>{{TAKEAWAY_COPY}}</p>
+    </section>
+
+    <section class="schedule">
+      <div class="schedule-heading">
+        <h2>活动流程</h2>
+        <p class="schedule-note">{{DURATION}} · {{EDITION}}</p>
+      </div>
+      <div class="steps">{{SCHEDULE_LONG_HTML}}</div>
+    </section>
+
+    <section class="signup">
+      <div>
+        <p class="signup-kicker">{{COMMUNITY_KICKER}}</p>
+        <h2>{{COMMUNITY_TITLE}}</h2>
+        <p class="signup-copy">{{COMMUNITY_COPY}}</p>
+      </div>
+      <figure class="qr-card">{{GROUP_QR_HTML}}<figcaption>{{GROUP_QR_CAPTION}}</figcaption></figure>
+      <figure class="qr-card">{{OFFICIAL_QR_HTML}}<figcaption>IF.Link 微信公众号</figcaption></figure>
+    </section>
+  </main>
+  <script>
+    const artboard = document.querySelector('.artboard');
+    function fitArtboard() {
+      const width = Number(artboard.dataset.width);
+      const height = Number(artboard.dataset.height);
+      const scale = Math.min(innerWidth / width, innerHeight / height);
+      artboard.style.position = 'fixed';
+      artboard.style.transformOrigin = 'top left';
+      artboard.style.left = `${(innerWidth - width * scale) / 2}px`;
+      artboard.style.top = `${(innerHeight - height * scale) / 2}px`;
+      artboard.style.transform = `scale(${scale})`;
+    }
+    addEventListener('resize', fitArtboard);
+    fitArtboard();
+    window.posterReady = () => document.fonts.status === 'loaded' && Array.from(document.images).every(image => image.complete);
+  </script>
+</body>
+</html>

@@ -4,6 +4,13 @@
   "TITLE_ZH": "课程名称",
   "ORGANIZER_LABEL": "联合主办",
   "ORGANIZER": "主办方名称",
+  "ORGANIZATION_ROWS": [
+    {"label": "主办方", "items": ["主办方名称"]},
+    {"label": "承办方", "items": ["承办单位"]},
+    {"label": "联合单位", "items": ["联合单位"]}
+  ],
+  "COURSE_FACTS": ["零基础友好", "120 分钟", "现场实操"],
+  "COURSE_TECH": "课程工具 × 实践步骤 × 成果",
   "HEADER_NOTE": "IF.LEARN WORKSHOP",
   "DATE": "活动日期 星期",
   "TIME": "15:00–17:00",
@@ -19,6 +26,10 @@
   "BENEFIT_2": "第二阶段实践内容",
   "BENEFIT_3": "课程成果与后续方向",
   "QR_CAPTION": "扫码报名",
+  "GROUP_QR_CAPTION": "活动交流群",
+  "COMMUNITY_KICKER": "JOIN THE COMMUNITY",
+  "COMMUNITY_TITLE": "扫码入群 · 一起创造",
+  "COMMUNITY_COPY": "活动交流与现场协作，关注公众号获取后续共创活动信息。",
   "ILLUSTRATION": "cube",
   "ROLLUP_SLOGAN": "用 AI，把想法做成作品",
   "SCHEDULE": [
