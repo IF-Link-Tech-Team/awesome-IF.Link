@@ -13,14 +13,16 @@ const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[character]);
 const resolveInput = path => path && (path.startsWith('/') ? path : resolve(configDir, path));
-const titleEnSize = () => {
-  const length = Array.from(config.TITLE_EN || '').length;
-  if (length <= 10) return 86;
-  if (length <= 16) return 82;
-  if (length <= 22) return 72;
-  return 62;
+const fitSize = (value, tiers) => {
+  const length = Array.from(String(value || '')).length;
+  return (tiers.find(([limit]) => length <= limit) || tiers[tiers.length - 1])[1];
 };
+const titleEnSize = () => fitSize(config.TITLE_EN, [[10, 86], [16, 82], [22, 72], [Infinity, 62]]);
 const titleZhSize = () => Array.from(config.TITLE_ZH || '').length <= 12 ? 41 : 34;
+const wechatTitleEnSize = () => fitSize(config.TITLE_EN, [[8, 92], [12, 80], [18, 66], [Infinity, 54]]);
+const wechatTitleZhSize = () => fitSize(config.TITLE_ZH, [[14, 64], [20, 56], [Infinity, 46]]);
+const coverTitleEnSize = () => fitSize(config.TITLE_EN, [[8, 128], [12, 112], [18, 90], [Infinity, 72]]);
+const coverTitleZhSize = () => fitSize(config.TITLE_ZH, [[18, 92], [24, 78], [Infinity, 64]]);
 
 await mkdir(outputDir, {recursive: true});
 await cp(join(skillRoot, 'assets'), join(outputDir, 'assets'), {recursive: true});
@@ -43,6 +45,13 @@ const qrHtml = qrPath
   ? `<img src="assets/${qrPath.split('/').pop()}" alt="课程报名二维码">`
   : '<div class="qr-placeholder">二维码待补充</div>';
 
+const groupQrInput = config.GROUP_QR_IMAGE || config.QR_IMAGE;
+const groupQrPath = await copyInput(groupQrInput, `community-qr${extname(groupQrInput || '')}`);
+const groupQrHtml = groupQrPath
+  ? `<img src="assets/${groupQrPath.split('/').pop()}" alt="活动交流群二维码">`
+  : '<div class="qr-placeholder">二维码待补充</div>';
+const officialQrHtml = '<img src="assets/social/qr-wechat.png" alt="IF.Link 微信公众号二维码">';
+
 let illustrationHtml = '';
 const illustrationSource = config.ILLUSTRATION_FILE
   ? resolveInput(config.ILLUSTRATION_FILE)
@@ -62,14 +71,49 @@ const schedule = Array.isArray(config.SCHEDULE)
   ? config.SCHEDULE
   : [config.BENEFIT_1, config.BENEFIT_2, config.BENEFIT_3].filter(Boolean).map(title => ({title, description: ''}));
 const scheduleHtml = schedule.map((item, index) => `<div class="schedule-row"><h3><span>${String(index + 1).padStart(2, '0')}</span>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description || '')}</p></div>`).join('');
+const scheduleLongHtml = schedule.map((item, index) => `<article class="step"><span class="step-number">${String(index).padStart(2, '0')}</span><div><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.description || '')}</p></div></article>`).join('');
+const wechatHeight = Number(config.WECHAT_POSTER_HEIGHT) || Math.max(2400, Math.ceil((1780 + schedule.length * 174) / 50) * 50);
+
+const organizationRows = Array.isArray(config.ORGANIZATION_ROWS) && config.ORGANIZATION_ROWS.length
+  ? config.ORGANIZATION_ROWS
+  : [{label: config.ORGANIZER_LABEL || '主办方', items: [config.ORGANIZER].filter(Boolean)}];
+const organizationsHtml = organizationRows.map(row => {
+  const items = (Array.isArray(row.items) ? row.items : [row.items]).filter(Boolean);
+  return `<div class="org-row"><p class="org-label">${escapeHtml(row.label || '')}</p><p class="org-content">${items.map(escapeHtml).join('<br>')}</p></div>`;
+}).join('');
+
+const courseFacts = (Array.isArray(config.COURSE_FACTS)
+  ? config.COURSE_FACTS
+  : [config.DURATION, config.TOPICS].filter(Boolean)
+).filter(Boolean).slice(0, 3);
+const courseFactsHtml = courseFacts.map(fact => `<span>${escapeHtml(fact)}</span>`).join('');
+const communityCaption = config.GROUP_QR_CAPTION || (config.GROUP_QR_IMAGE ? '活动交流群' : config.QR_CAPTION || '扫码报名');
+
 const derived = {
   TITLE_EN_SIZE: titleEnSize(),
   TITLE_ZH_SIZE: titleZhSize(),
+  WECHAT_TITLE_EN_SIZE: wechatTitleEnSize(),
+  WECHAT_TITLE_ZH_SIZE: wechatTitleZhSize(),
+  COVER_TITLE_EN_SIZE: coverTitleEnSize(),
+  COVER_TITLE_ZH_SIZE: coverTitleZhSize(),
   ORGANIZER_LOGO_HTML: organizerLogoHtml,
   QR_HTML: qrHtml,
+  GROUP_QR_HTML: groupQrHtml,
+  OFFICIAL_QR_HTML: officialQrHtml,
   ILLUSTRATION_HTML: illustrationHtml,
   ROLLUP_SLOGAN: config.ROLLUP_SLOGAN || '用 AI，把想法做成作品',
-  SCHEDULE_HTML: scheduleHtml
+  SCHEDULE_HTML: scheduleHtml,
+  SCHEDULE_LONG_HTML: scheduleLongHtml,
+  WECHAT_HEIGHT: String(wechatHeight),
+  ORGANIZATIONS_HTML: organizationsHtml,
+  COURSE_FACTS_HTML: courseFactsHtml,
+  COURSE_TECH: escapeHtml(config.COURSE_TECH || config.TOPICS || 'IF.LEARN WORKSHOP'),
+  SERIES_KICKER: escapeHtml(`IF.Learn Workshop · ${config.EDITION || '课程篇'}`),
+  GROUP_QR_CAPTION: escapeHtml(communityCaption),
+  COMMUNITY_KICKER: escapeHtml(config.COMMUNITY_KICKER || 'JOIN THE COMMUNITY'),
+  COMMUNITY_TITLE: escapeHtml(config.COMMUNITY_TITLE || '扫码入群 · 一起创造'),
+  COMMUNITY_COPY: escapeHtml(config.COMMUNITY_COPY || config.FOLLOW_UP || '活动交流与现场协作，关注公众号获取后续共创活动信息。'),
+  FOOTER_ORGANIZER: escapeHtml(config.ORGANIZER || 'IF.Link AI 创客与科技交流社区')
 };
 const values = {...config, ...derived};
 
@@ -85,6 +129,8 @@ const templates = [
   ['horizontal.html', 'horizontal.html', true],
   ['rollup.html', 'rollup.html', true],
   ['banner.html', 'banner.html', true],
+  ['wechat-long.html', 'wechat-long.html', true],
+  ['cover-16x9.html', 'cover-16x9.html', true],
   ['wechat-forward.txt', 'wechat-forward.txt', false]
 ];
 for (const [templateName, outputName, html] of templates) {
@@ -171,6 +217,10 @@ try {
   await capture('rollup.html', 'rollup@2x.png', 1600, 4000, 1);
   await capture('banner.html', 'banner.png', 1500, 250, 1);
   await capture('banner.html', 'banner@2x.png', 3000, 500, 1);
+  await capture('wechat-long.html', 'wechat-long.png', 1080, wechatHeight, 1);
+  await capture('wechat-long.html', 'wechat-long@2x.png', 1080, wechatHeight, 2);
+  await capture('cover-16x9.html', 'cover-16x9.png', 1920, 1080, 1);
+  await capture('cover-16x9.html', 'cover-16x9@2x.png', 1920, 1080, 2);
 } finally {
   if (ws) ws.close();
   chrome.kill('SIGTERM');
@@ -182,4 +232,6 @@ console.log(`IF.Learn workshop package generated: ${outputDir}`);
 console.log('horizontal.png / horizontal@2x.png');
 console.log('rollup.png / rollup@2x.png');
 console.log('banner.png / banner@2x.png');
+console.log('wechat-long.png / wechat-long@2x.png');
+console.log('cover-16x9.png / cover-16x9@2x.png');
 console.log('wechat-forward.txt');
